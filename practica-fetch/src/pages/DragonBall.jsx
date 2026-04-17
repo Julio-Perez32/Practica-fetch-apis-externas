@@ -1,40 +1,39 @@
-import { useState, useEffect } from 'react'; 
-import DragonBallCard from '../components/DragonBallCard.jsx'; 
- 
+import { useState, useEffect } from "react";
+import DragonBallCard from "../components/DragonBallCard.jsx";
+
 const DragonBall = () => {
-  const apiUrl = 'https://dragonball-api.com/api/characters'; 
-  const [characters, setCharacters] = useState([]); 
-  const [loading, setLoading] = useState(true); 
+  const apiUrl = "https://dragonball-api.com/api/characters";
+  const [characters, setCharacters] = useState([]);
+  const [loading, setLoading] = useState(true);
   const fetchCharacters = async () => {
     try {
-      const response = await fetch(apiUrl); 
-      const data = await response.json(); 
-      setCharacters(Array.isArray(data.items) ? data.items : []); 
+      const response = await fetch(apiUrl);
+      const data = await response.json();
+      setCharacters(Array.isArray(data.items) ? data.items : []);
     } catch (error) {
-      console.error('Error fetching characters:', error); 
+      console.error("Error fetching characters:", error);
     } finally {
-      setLoading(false); 
+      setLoading(false);
     }
-  }
+  };
   useEffect(() => {
-    fetchCharacters(); 
-  }, []); 
- 
+    fetchCharacters();
+  }, []);
+
   return (
     <div>
-      <h1 className='text-center text-2xl'>Personajes</h1>
+      <h1 className="text-center text-2xl">Personajes</h1>
       {loading ? (
-        <p className='text-center'>Cargando...</p> 
+        <p className="text-center">Cargando...</p>
       ) : (
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4'>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
           {characters.map((character) => (
-            <DragonBallCard key={character.id} character={character}/>
-           
+            <DragonBallCard key={character.id} character={character} />
           ))}
         </div>
       )}
     </div>
-  )
-}
- 
-export default DragonBall; 
+  );
+};
+
+export default DragonBall;
